@@ -1306,9 +1306,6 @@
               </button>
             </form>
             <div class="example-row" id="exampleRow">
-              <span
-                >Mau cepat? Salin kolom nama di Excel, lalu tempel (Ctrl+V) di
-                kolom isian — atau</span
               >
               <button type="button" id="fillExample">isi 8 nama contoh</button>
             </div>
@@ -1318,10 +1315,8 @@
               joki dan topi Santa-nya sendiri. Kuota 100 kuda.
             </p>
             <p class="hint-line">
-              2–20 peserta: <b>4 kuda teratas berdempet</b> · 21–100:
-              <b>5 kuda teratas berdempet</b> — grup kedua mengejar dengan jarak
-              yang terlihat · <b>Tempel (Ctrl+V)</b> kolom nama dari Excel untuk
-              menambah banyak sekaligus
+              Kuota 100 kuda. Daftar peserta juga bisa di copas dari Excel,
+              sesuai urutan peserta pertama sampai terakhir.
             </p>
           </section>
 
@@ -1393,8 +1388,9 @@
             </p>
             <p class="hint-line">
               Hadiah diberikan berurutan dari atas ke bawah · tombol
-              <b>Acak</b> untuk mengundi urutan hadiah · daftar juga bisa
-              ditempel dari Excel
+              <b>Acak</b> untuk mengundi urutan hadiah · Daftar peserta juga
+              bisa di copas dari Excel, sesuai urutan peserta pertama sampai
+              terakhir.
             </p>
           </section>
 
@@ -2018,14 +2014,12 @@
           try {
             const d = JSON.parse(localStorage.getItem(KEY) || "null");
             if (d && Array.isArray(d.p)) {
-              participants = d.p
-                .slice(0, MAX_P)
-                .map((x) => ({
-                  id: String(x.id),
-                  name: String(x.name),
-                  won: !!x.won,
-                  ci: Math.abs(x.ci | 0),
-                }));
+              participants = d.p.slice(0, MAX_P).map((x) => ({
+                id: String(x.id),
+                name: String(x.name),
+                won: !!x.won,
+                ci: Math.abs(x.ci | 0),
+              }));
               winners = Array.isArray(d.w)
                 ? d.w.map((x) => ({
                     id: String(x.id),
